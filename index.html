@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Railway Announcement System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url('railway.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      padding-top: 20px;
+      color: #fff;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 0 5px #00f0ff;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    button {
+      background: linear-gradient(135deg, #1e90ff, #007bff);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      transform: scale(1.02);
+    }
+
+    #statusMessage {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    ul#historyList {
+      margin-top: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul#historyList li {
+      background-color: rgba(255, 255, 255, 0.1);
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .replayBtn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      background: #17a2b8;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .replayBtn:hover {
+      background: #138496;
+    }
+
+    #clearHistory {
+      background: #dc3545;
+      margin-top: 10px;
+    }
+
+    #clearHistory:hover {
+      background: #bd2130;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🚉 Railway Announcement</h2>
+    <form id="announceForm">
+      <input type="text" id="trainNo" placeholder="Train Number (5 digits)" maxlength="5" required />
+      <input type="text" id="trainName" placeholder="Train Name (Enter Manually)" required />
+      <input type="text" id="source" placeholder="Source Station" required />
+      <input type="text" id="destination" placeholder="Destination Station" required />
+      <input type="text" id="via" placeholder="Via Stations (comma-separated)" required />
+      <input type="text" id="platform" placeholder="Platform Number" required />
+      <div style="display: flex; gap: 10px;">
+  <input type="text" id="timeInput" placeholder="Time (hh:mm)" required style="flex: 2;" />
+  <select id="ampm" required style="flex: 1;">
+    <option value="AM">AM</option>
+    <option value="PM">PM</option>
+  </select>
+</div>
+
+
+      <label for="type">Type:</label>
+      <select id="type" required>
+        <option value="arrival">Arrival</option>
+        <option value="departure">Departure</option>
+      </select>
+
+      <label for="mode">Mode:</label>
+      <select id="mode" required>
+        <option value="normal">Normal</option>
+        <option value="delayed">Delayed</option>
+      </select>
+
+      <input type="number" id="delayHours" placeholder="Delay Hours (optional)" min="0" />
+      <input type="number" id="delayMinutes" placeholder="Delay Minutes (optional)" min="0" />
+
+      <button type="submit">🎤 Announce</button>
+    </form>
+
+    <p id="statusMessage"></p>
+
+    <h3>📜 Past Announcements</h3>
+    <ul id="historyList"></ul>
+    <button id="clearHistory">🗑️ Clear All History</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
